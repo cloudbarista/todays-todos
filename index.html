@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f1e8" />
+    <title>오늘의 할 일</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="todo-card" aria-labelledby="page-title">
+        <header class="app-header">
+          <p class="eyebrow" id="today"></p>
+          <div class="title-row">
+            <div>
+              <h1 id="page-title">오늘의 할 일</h1>
+              <p class="subtitle" id="progressText">작은 일부터 하나씩 시작해 보세요.</p>
+            </div>
+            <div class="progress-ring" id="progressRing" aria-label="완료율 0%">
+              <span id="progressPercent">0%</span>
+            </div>
+          </div>
+        </header>
+
+        <form class="todo-form" id="todoForm">
+          <label class="sr-only" for="todoInput">새 할 일</label>
+          <input
+            id="todoInput"
+            type="text"
+            maxlength="100"
+            placeholder="무엇을 해야 하나요?"
+            autocomplete="off"
+            required
+          />
+          <button type="submit" aria-label="할 일 추가">
+            <span aria-hidden="true">＋</span>
+            <span class="button-label">추가</span>
+          </button>
+        </form>
+
+        <div class="list-header">
+          <h2>할 일 목록</h2>
+          <span id="todoCount">0개</span>
+        </div>
+
+        <ul class="todo-list" id="todoList" aria-live="polite"></ul>
+
+        <div class="empty-state" id="emptyState">
+          <div class="empty-icon" aria-hidden="true">✓</div>
+          <p>아직 할 일이 없어요.</p>
+          <span>위에서 새로운 할 일을 추가해 보세요.</span>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

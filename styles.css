@@ -1,0 +1,355 @@
+:root {
+  color-scheme: light;
+  font-family: Pretendard, "Noto Sans KR", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  color: #252720;
+  background: #f5f1e8;
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(226, 172, 99, 0.2), transparent 30rem),
+    radial-gradient(circle at 92% 92%, rgba(74, 118, 89, 0.14), transparent 30rem),
+    #f5f1e8;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.app-shell {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 40px 20px;
+}
+
+.todo-card {
+  width: min(100%, 680px);
+  min-height: 640px;
+  padding: 42px;
+  border: 1px solid rgba(72, 70, 57, 0.1);
+  border-radius: 28px;
+  background: rgba(255, 253, 248, 0.92);
+  box-shadow: 0 24px 70px rgba(64, 53, 35, 0.12);
+  backdrop-filter: blur(12px);
+}
+
+.eyebrow {
+  margin: 0 0 9px;
+  color: #977147;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+h1 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2rem, 6vw, 3rem);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+}
+
+.subtitle {
+  margin: 10px 0 0;
+  color: #747267;
+  font-size: 0.94rem;
+}
+
+.progress-ring {
+  --progress: 0deg;
+  display: grid;
+  width: 68px;
+  height: 68px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  background: conic-gradient(#4e765d var(--progress), #e9e5dc 0);
+  position: relative;
+}
+
+.progress-ring::before {
+  position: absolute;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #fffdf8;
+  content: "";
+}
+
+.progress-ring span {
+  z-index: 1;
+  color: #3f5f4b;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.todo-form {
+  display: flex;
+  gap: 10px;
+  margin: 38px 0 34px;
+}
+
+.todo-form input {
+  width: 100%;
+  min-width: 0;
+  padding: 15px 18px;
+  border: 1px solid #ded9cd;
+  border-radius: 14px;
+  outline: none;
+  background: #fff;
+  color: #252720;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.todo-form input::placeholder {
+  color: #aaa69a;
+}
+
+.todo-form input:focus {
+  border-color: #709079;
+  box-shadow: 0 0 0 4px rgba(78, 118, 93, 0.12);
+}
+
+.todo-form button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 20px;
+  background: #3b6ea8;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 700;
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.todo-form button:hover {
+  background: #2f598a;
+}
+
+.todo-form button:active {
+  transform: scale(0.97);
+}
+
+.todo-form button span:first-child {
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e7e2d8;
+}
+
+.list-header h2 {
+  margin: 0;
+  font-size: 0.92rem;
+  letter-spacing: -0.02em;
+}
+
+.list-header span {
+  color: #8c897f;
+  font-size: 0.82rem;
+}
+
+.todo-list {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 8px 0 0;
+  list-style: none;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+  padding: 13px 6px;
+  border-bottom: 1px solid #eeeae1;
+  animation: item-in 220ms ease both;
+}
+
+@keyframes item-in {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.todo-toggle {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 auto;
+  place-items: center;
+  padding: 0;
+  border: 1.5px solid #aaa69b;
+  border-radius: 50%;
+  background: transparent;
+  color: transparent;
+  cursor: pointer;
+  transition: all 160ms ease;
+}
+
+.todo-toggle:hover {
+  border-color: #3b6ea8;
+}
+
+.todo-item.completed .todo-toggle {
+  border-color: #3b6ea8;
+  background: #3b6ea8;
+  color: white;
+}
+
+.todo-text {
+  min-width: 0;
+  flex: 1;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+
+.todo-item.completed .todo-text {
+  color: #99968c;
+  text-decoration: line-through;
+}
+
+.delete-button {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  color: #aaa69b;
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: background 160ms ease, color 160ms ease;
+}
+
+.delete-button:hover {
+  background: #f9e7df;
+  color: #b45b43;
+}
+
+.empty-state {
+  display: grid;
+  justify-items: center;
+  padding: 62px 20px 30px;
+  color: #89867c;
+  text-align: center;
+}
+
+.empty-state.hidden {
+  display: none;
+}
+
+.empty-icon {
+  display: grid;
+  width: 54px;
+  height: 54px;
+  margin-bottom: 16px;
+  place-items: center;
+  border-radius: 18px;
+  background: #e7eee8;
+  color: #5f816a;
+  font-size: 1.4rem;
+  transform: rotate(-5deg);
+}
+
+.empty-state p {
+  margin: 0 0 6px;
+  color: #55564f;
+  font-weight: 700;
+}
+
+.empty-state span {
+  font-size: 0.85rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 560px) {
+  .app-shell {
+    display: block;
+    padding: 0;
+  }
+
+  .todo-card {
+    min-height: 100vh;
+    padding: 30px 20px;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .progress-ring {
+    width: 60px;
+    height: 60px;
+  }
+
+  .progress-ring::before {
+    width: 46px;
+    height: 46px;
+  }
+
+  .todo-form {
+    margin: 32px 0 30px;
+  }
+
+  .todo-form button {
+    width: 52px;
+    padding: 0;
+  }
+
+  .button-label {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
